@@ -29,7 +29,7 @@ hospital management/
 │   │   ├── models.py
 │   │   ├── seed.py
 │   │   └── config.py
-│   └── tests/
+│   
 └── README.md
 ```
 
@@ -42,36 +42,30 @@ hospital management/
 3. Copy `.env.example` to `.env` if you want to customize mail or schedule settings.
 4. Fastest demo startup:
    ```powershell
-   .\scripts\start-all.ps1
+   python backend\app.py
    ```
 5. Open [http://127.0.0.1:5000](http://127.0.0.1:5000)
 
 ## Manual Startup
 If you want to run each service separately:
 
-1. Start Redis:
-   ```powershell
-   .\scripts\start-redis.ps1
-   ```
+1. Start Redis server
+
 2. Start Celery worker in a second PowerShell window:
    ```powershell
-   .\scripts\start-celery-worker.ps1
+   python -m celery -A backend.celery_worker.celery worker -P solo -l info
    ```
 3. Start Celery beat in a third PowerShell window:
    ```powershell
-   .\scripts\start-celery-beat.ps1
+   python -m celery -A backend.celery_worker.celery beat -l info
    ```
 4. Start Flask in a fourth PowerShell window:
    ```powershell
-   .\scripts\start-flask.ps1
+   python backend\app.py
    ```
 5. Open [http://127.0.0.1:5000](http://127.0.0.1:5000)
 
-## Stop Everything
-If you used the one-command startup:
-```powershell
-.\scripts\stop-all.ps1
-```
+
 
 ## Celery Schedules
 - Daily patient reminder email: every day at `08:00` IST
@@ -117,11 +111,6 @@ After first login:
 - `frontend/src/app.js` is the simplest frontend tweak point.
 - `backend/hms/api/patient.py` is the simplest backend tweak point.
 
-## Smoke Tests
-Run:
-```powershell
-python -m unittest backend.tests.test_smoke
-```
 
 ## API Areas
 - `/api/auth/*`
